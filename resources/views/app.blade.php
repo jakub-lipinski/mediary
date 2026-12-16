@@ -4,6 +4,15 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+        <!-- Social previews, rendered on the server because crawlers don't run JavaScript -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Mediary" />
+        <meta property="og:title" content="Mediary: Zadbaj o zdrowie i lepsze samopoczucie z pomocą AI" />
+        <meta property="og:description" content="Aplikacja Mediary analizuje Twoje wyniki badań i parametry zdrowotne, tworząc spersonalizowaną dietę, raporty i zalecenia wspierane przez AI." />
+        <meta property="og:url" content="{{ url()->current() }}" />
+        <meta property="og:image" content="{{ asset('img/og.png') }}" />
+        <meta name="twitter:card" content="summary_large_image" />
+
         {!! ToastMagic::styles() !!}
         <!-- Favicon -->
         <link
