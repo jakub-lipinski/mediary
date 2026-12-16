@@ -24,7 +24,8 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd /home/user/web/mediary.pl/public_html
+            set -e
+            cd "$HOME/web/mediary.lipinskijakub.pl/public_html"
 
             # Pobieranie kodu
             git pull origin main
@@ -33,6 +34,8 @@ jobs:
             composer install --no-dev --optimize-autoloader
 
             # Budowanie frontendu
+            export NVM_DIR="$HOME/.nvm"
+            . "$NVM_DIR/nvm.sh"
             npm install
             npm run build
 
